@@ -66,17 +66,17 @@ function notifyNew(snap){
 if(fauth&&window.START_ADMIN)fauth.onAuthStateChanged(u=>{adminUser=u;if(u){listen()}else{if(unsub)unsub();unsub=null;allOrders=[]}if(!$('adminVeil').hidden)renderAdmin()});
 function renderAdmin(){
   const head=`<div style="display:flex;justify-content:space-between;align-items:baseline;padding:28px max(24px,env(safe-area-inset-right,0px)) 16px 24px;border-bottom:1px solid var(--rule)"><h2 style="font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.2em;margin:0">後台</h2>${window.START_ADMIN?'':'<button type="button" class="close" id="closeAdmin">close ×</button>'}</div>`;
-  if(!fauth){$('adminVeil').innerHTML=`<aside class="admin">${head}<p style="padding:24px" class="note-warn">資料庫還沒設定完成。</p></aside>`;return}
-  if(!adminUser){$('adminVeil').innerHTML=`<aside class="admin" role="dialog" aria-modal="true" aria-label="後台">${head}
+  if(!fauth){swap($('adminVeil'),`<aside class="admin">${head}<p style="padding:24px" class="note-warn">資料庫還沒設定完成。</p></aside>`);return}
+  if(!adminUser){swap($('adminVeil'),`<aside class="admin" role="dialog" aria-modal="true" aria-label="後台">${head}
     <form id="loginForm" style="padding:24px;display:flex;flex-direction:column;gap:12px;max-width:340px">
       <label class="f">Email<input type="text" inputmode="email" id="lgEmail" autocomplete="username"></label>
       <label class="f">密碼<input type="password" id="lgPw" autocomplete="current-password" style="width:100%;font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--sheet);padding:10px 12px;color:var(--ink);border-radius:2px"></label>
       ${adminMsg?`<div class="note-warn">${esc(adminMsg)}</div>`:''}
-      <button type="submit" class="primary" ${adminBusy?'disabled':''}>${adminBusy?'登入中…':'登入後台'}</button></form></aside>`;return}
+      <button type="submit" class="primary" ${adminBusy?'disabled':''}>${adminBusy?'登入中…':'登入後台'}</button></form></aside>`);return}
   const pend=allOrders.filter(o=>!o.done);const list=adminFilter==='pending'?pend:allOrders;
   const tally={};pend.forEach(o=>(o.items||[]).forEach(it=>{const k=it.zh+' · '+it.ice;tally[k]=(tally[k]||0)+it.qty}));
   const fmt=ts=>{const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-  $('adminVeil').innerHTML=`<aside class="admin" role="dialog" aria-modal="true" aria-label="後台">${head}
+  swap($('adminVeil'),`<aside class="admin" role="dialog" aria-modal="true" aria-label="後台">${head}
     <div style="flex:1;overflow-y:auto;padding:12px max(24px,env(safe-area-inset-right,0px)) 24px 24px">
       <div class="chips">${chip('af','pending',`待處理 ${pend.length}`,adminFilter==='pending')}${chip('af','all',`全部 ${allOrders.length}`,adminFilter==='all')}</div>
       ${adminMsg?`<div class="note-warn" style="margin-top:10px">${esc(adminMsg)}</div>`:''}
@@ -87,7 +87,7 @@ function renderAdmin(){
         <div class="chips"><button type="button" class="chip" data-oid="${esc(o.id)}">${o.done?'改回待處理':'標記完成'}</button>${o.done?`<button type="button" class="chip" data-del="${esc(o.id)}">刪除</button>`:''}</div>
       </div>`).join(''):`<div class="empty"><p>${adminFilter==='pending'?'目前沒有待處理的訂單':'還沒有人點餐'}</p></div>`}
       <p style="font-size:12.5px;color:var(--ink-soft);margin-top:20px">新訂單會自動出現。<button type="button" class="close" id="logout" style="font-size:12.5px">登出</button></p>
-    </div></aside>`;
+    </div></aside>`);
 }
 let delArm=null;
 $('adminVeil').addEventListener('submit',async e=>{e.preventDefault();

@@ -33,7 +33,7 @@ body{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .24  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:0 140px}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
 
 /* header */
@@ -233,6 +233,7 @@ const DRINKS=[
  {id:'keryuzu',zh:'Kericho Gold斑馬經典柚香紅茶',en:'Kericho Gold Yuzu',cat:'Kericho Gold',price:85,hot:true,liquid:'#AE5528',zebra:true,obj:'yuzuSlice',c:KER,desc:'Kericho Gold紅茶加柚子。'},
  {id:'black',zh:'黑咖啡',en:'Black Coffee',cat:'咖啡・可可',price:70,hot:true,liquid:COFFEE,straw:'#F2EEE5',obj:'beans',c:COFFEE,desc:'單純的黑咖啡。'},
  {id:'latte',zh:'拿鐵',en:'Caffè Latte',cat:'咖啡・可可',price:90,hot:true,layers:[{c:MILK,f:0},{c:'#6B4430',f:.5}],straw:INKC(),obj:'beans',c:'#6B4430',desc:'濃縮咖啡與鮮奶。'},
+ {id:'matchalatte',zh:'抹茶拿鐵',en:'Matcha Latte',cat:'抹茶・焙茶',price:0,hot:false,layers:[{c:MILK,f:0},{c:MATCHA,f:.45}],straw:INKC(),obj:'matchaPack',c:MATCHA,teaLabel:'抹茶品種',teas:['京翠','初昔','明昔'],desc:'選一款抹茶，加入鮮奶。'},
  {id:'hoji',zh:'焙茶拿鐵',en:'Hojicha Latte',cat:'抹茶・焙茶',price:100,hot:false,layers:[{c:MILK,f:0},{c:HOJI,f:.42}],straw:INKC(),obj:'twig',c:HOJI,desc:'焙茶的炒香與鮮奶。'},
  {id:'cocoa',zh:'Caotina可可',en:'Caotina Cocoa',cat:'咖啡・可可',price:110,hot:true,liquid:COCOA,straw:'#F2EEE5',obj:'cocoa',c:COCOA,desc:'瑞士Caotina可可粉調製。'}
 ];
@@ -241,7 +242,7 @@ const CATS=['全部','椰子水','茶','拿鐵','抹茶・焙茶','咖啡','可�
 const CAT_OF={koh:'椰子水',kohmilk:'椰子水',
  rooyuzu:'茶',beauty:'茶',honey:'茶',oldblack:'茶',yuzublack:'茶',earl:'茶',twgblack:'茶',twgyuzu:'茶',jeju:'茶',ker:'茶',keryuzu:'茶',
  roolatte:'拿鐵',beautylatte:'拿鐵',oldlatte:'拿鐵',pot:'拿鐵',earlmilk:'拿鐵',twglatte:'拿鐵',kerlatte:'拿鐵',
- fuji:'抹茶・焙茶',fujilatte:'抹茶・焙茶',hoji:'抹茶・焙茶',
+ fuji:'抹茶・焙茶',fujilatte:'抹茶・焙茶',matchalatte:'抹茶・焙茶',hoji:'抹茶・焙茶',
  black:'咖啡',latte:'咖啡',cocoa:'可可'};
 DRINKS.forEach((d,i)=>{d.cat=CAT_OF[d.id];d._i=i});
 DRINKS.sort((x,y)=>CATS.indexOf(x.cat)-CATS.indexOf(y.cat)||x._i-y._i);
@@ -269,9 +270,41 @@ const P=(d,fill,f='paint')=>`<path d="${d}" fill="${fill}" filter="url(#${f})"/>
 const L=(d,w=1.2,op=1)=>`<path d="${d}" stroke="${INK}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${op}" filter="url(#line)"/>`;
 let clipN=0;
 
-function stillLife(d,R,B){
+/* 抹茶品種的包裝小圖：依照選擇的品種切換，品名寫在包裝上 */
+function matchaPack(tea,R,x,y){
+  const s=[],box=(x1,y1,x2,y2)=>[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+  const word=(c,tx,ty,size)=>`<text x="${tx}" y="${ty}" font-size="${size}" text-anchor="middle" fill="${INK}" style="font-family:var(--display);font-weight:600">${c}</text>`;
+  const seal=(sx,sy,w)=>`<rect x="${sx}" y="${sy}" width="${w}" height="${w}" rx=".5" fill="#C4432F"/>`;
+  if(tea==='京翠'){
+    // 圓罐：黑蓋、白標、底部一圈抹茶粉
+    s.push(P(hand(box(x-17,y-33,x+17,y),R,.4,true),'#FBF9F3'));
+    s.push(P(`M${x-17} ${y-8} Q${x-9} ${y-12} ${x-2} ${y-7} Q${x+8} ${y-5} ${x+17} ${y-11} L${x+17} ${y} L${x-17} ${y}Z`,'#7FA03C'));
+    for(let i=0;i<12;i++)s.push(`<circle cx="${(x-15+R()*30).toFixed(1)}" cy="${(y-13+R()*4).toFixed(1)}" r=".5" fill="#7FA03C"/>`);
+    s.push(`<path d="M${x+16} ${y-30} Q${x+11} ${y-25} ${x+16} ${y-19}" stroke="#9DBB45" stroke-width="2" fill="none" filter="url(#paint)"/>`);
+    s.push(L(hand([[x-17,y-33],[x-17,y],[x+17,y],[x+17,y-33]],R,.3),.9));
+    s.push(P(hand(box(x-18,y-44,x+18,y-33),R,.3,true),'#2B2926'));
+    s.push(`<path d="M${x-17} ${y-32.4} L${x+17} ${y-32.4}" stroke="#C9A24A" stroke-width="1.2"/>`);
+    s.push(seal(x-1.8,y-30.5,3.6),word('京翠',x,y-14.5,12.5));
+    return s.join('');
+  }
+  // 紙盒：上下細格紋、中間白色腰封、金色花枝與紅印
+  const [c,base,grid,gold]=tea==='明昔'?['明','#DCD8DC','#8F8A92','#C9A24A']:['初','#EBDFCD','#BFA685','#B5814F'];
+  s.push(P(hand(box(x-16,y-47,x+16,y),R,.3,true),base));
+  let g='';for(let i=-13;i<=13;i+=3.2)g+=`M${x+i} ${y-46} V${y-39} M${x+i} ${y-6} V${y-1} `;
+  for(const k of [44,41.5,4.4,2.2])g+=`M${x-15} ${y-k} H${x+15} `;
+  s.push(`<path d="${g}" stroke="${grid}" stroke-width=".45" opacity=".8"/>`);
+  s.push(`<path d="M${x-16} ${y-38.5} H${x+16} V${y-6.5} H${x-16}Z" fill="#FCFAF6"/><path d="M${x-16} ${y-38.5} H${x+16} M${x-16} ${y-6.5} H${x+16}" stroke="${gold}" stroke-width=".6"/>`);
+  const twig=(tx,sd)=>`<path d="M${tx} ${y-10} Q${tx+sd*2.5} ${y-22} ${tx-sd*.5} ${y-35}" stroke="${gold}" stroke-width=".7" fill="none"/>`+
+    [14,20,26,32].map((k,i)=>`<ellipse cx="${tx+(i%2?2.4:-1)*sd}" cy="${y-k}" rx="1.9" ry=".9" transform="rotate(${sd*(i%2?-40:40)} ${tx+(i%2?2.4:-1)*sd} ${y-k})" fill="${gold}"/>`).join('');
+  s.push(twig(x+11.5,1),twig(x-12.5,-1));
+  s.push(word(c,x,y-25,13),word('昔',x,y-11,13),seal(x-10.5,y-12,3.8));
+  s.push(L(hand([...box(x-16,y-47,x+16,y),[x-16,y-47]],R,.3),.9));
+  return s.join('');
+}
+function stillLife(d,R,B,o={}){
   const ox=154, oy=B, s=[];
   switch(d.obj){
+    case 'matchaPack':s.push(matchaPack(o.tea||d.teas[0],R,ox+3,oy+1));break;
     case 'coconut':
       s.push(P(`M${ox-16} ${oy-9} A16 13 0 0 0 ${ox+16} ${oy-9}Z`,'#7A5435'));
       s.push(`<ellipse cx="${ox}" cy="${oy-9}" rx="13" ry="3.6" fill="#F5F1E6" filter="url(#paint)"/>`);
@@ -358,7 +391,7 @@ function drawDrink(d,o={}){
     s.push(L(hand([[xAt(T,-1)-4,T],[xAt(T,-1)-4,T-9],[xAt(T,1)+4,T-9],[xAt(T,1)+4,T],[xAt(T,-1)-4,T]],R,.3),1.1));
     s.push(L(hand([[86,T-9],[89,T-15],[111,T-15],[114,T-9]],R,.3),1));
     s.push(steam(T-20,ice==='熱'?3:1));
-    s.push(stillLife(d,R,B));
+    s.push(stillLife(d,R,B,o));
     return wrap(s);
   }
 
@@ -388,7 +421,7 @@ function drawDrink(d,o={}){
   // cup
   s.push(L(hand([[xAt(T,-1),T],[xAt(B,-1),B],[xAt(B,1),B],[xAt(T,1),T]],R,.5),1.25));
   s.push(L(hand([[xAt(T,-1)-3,T],[xAt(T,1)+3,T]],R,.4),1.25));
-  s.push(stillLife(d,R,B));
+  s.push(stillLife(d,R,B,o));
   return wrap(s);
 }
 function wrap(s){return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img">${s.join('')}</svg>`}
@@ -402,9 +435,36 @@ const money=n=>'NT$ '+n;
 const linePrice=it=>byId[it.drinkId].price*it.qty;
 function optText(it){const a=[it.sugar,it.ice];if(it.tea)a.unshift(it.tea);let t=a.join(' · ');if(it.note)t+=' · '+it.note;return t}
 
+/* ---------- 畫面更新：視窗已開啟時只改有變動的部分，避免每點一次就重播動畫而閃爍 ---------- */
+const svgKey=n=>n.outerHTML.replace(/(id="|url\(#)c\d+/g,'$1c');
+function morph(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName||a.id!==b.id){a.replaceWith(b);return}
+  if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  if(a.nodeName==='svg'){if(svgKey(a)!==svgKey(b))a.replaceWith(b);return}
+  for(const {name} of [...a.attributes])if(!b.hasAttribute(name))a.removeAttribute(name);
+  for(const {name,value} of [...b.attributes])if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+  if(a.nodeName==='SELECT'){if(a.innerHTML!==b.innerHTML)a.innerHTML=b.innerHTML;return}
+  morphKids(a,b);
+}
+function morphKids(a,b){
+  const x=[...a.childNodes],y=[...b.childNodes];
+  y.forEach((n,i)=>x[i]?morph(x[i],n):a.appendChild(n));
+  x.slice(y.length).forEach(n=>n.remove());
+}
+function paint(el,html){
+  if(el.hidden||!el.firstElementChild){el.innerHTML=html;return}
+  const t=document.createElement('template');t.innerHTML=html;morphKids(el,document.importNode(t.content,true));
+}
+/* 後台用：整個換掉，但不重播動畫，並保留捲動位置 */
+function swap(el,html){
+  const live=!el.hidden&&el.firstElementChild,top=live?el.firstElementChild.children[1]?.scrollTop||0:0;
+  el.innerHTML=html;
+  if(live){const p=el.firstElementChild;p.style.animation='none';if(p.children[1])p.children[1].scrollTop=top}
+}
+
 /* ---------- menu ---------- */
-function renderTabs(){$('tabs').innerHTML=CATS.map(c=>`<button type="button" class="tab" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.c;renderTabs();renderGrid()});
+function renderTabs(){paint($('tabs'),CATS.map(c=>`<button type="button" class="tab" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join(''))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.c===cat)return;cat=b.dataset.c;renderTabs();renderGrid()});
 function renderGrid(){
   $('grid').innerHTML=DRINKS.filter(d=>cat==='全部'||d.cat===cat).map(d=>`
    <button type="button" class="poster" data-id="${d.id}" aria-label="${d.zh}">
@@ -426,7 +486,7 @@ function openDetail(id){
 function chip(group,val,label,on){return `<button type="button" class="chip" data-g="${group}" data-v="${val}" aria-pressed="${on}">${label}</button>`}
 function renderDetail(){
   const d=byId[cur.drinkId];const sugars=SUGARS;
-  $('detail').innerHTML=`
+  paint($('detail'),`
   <div class="panel" role="dialog" aria-modal="true" aria-label="${d.zh}">
     <div class="left">
       <div style="display:flex;justify-content:space-between;font-family:var(--latin);color:var(--ink-soft)"><span>No.${d.no}</span><span>${cur.ice}</span></div>
@@ -436,14 +496,14 @@ function renderDetail(){
     <div class="right">
       <button type="button" class="close" id="closeDetail">close ×</button>
       <p class="desc">${d.desc}</p>
-      ${d.teas?`<fieldset><legend>茶葉</legend><div class="chips">${d.teas.map(s=>chip('tea',s,s,cur.tea===s)).join('')}</div></fieldset>`:''}
+      ${d.teas?`<fieldset><legend>${d.teaLabel||'茶葉'}</legend><div class="chips">${d.teas.map(s=>chip('tea',s,s,cur.tea===s)).join('')}</div></fieldset>`:''}
       <fieldset><legend>蜂蜜</legend><div class="chips">${sugars.map(s=>chip('sugar',s,s,cur.sugar===s)).join('')}</div></fieldset>
       <fieldset><legend>${d.hot?'冰塊與溫度':'冰塊'}</legend><div class="chips">${iceOpts(d).map(s=>chip('ice',s,s,cur.ice===s)).join('')}</div></fieldset>
       <fieldset><legend>備註</legend><input type="text" id="note" maxlength="30" placeholder="例如：分開裝、不要吸管" value="${cur.note}"></fieldset>
       <fieldset><legend>數量</legend><div class="qty"><button type="button" data-q="-1" aria-label="減少">−</button><output>${cur.qty}</output><button type="button" data-q="1" aria-label="增加">+</button></div></fieldset>
       <div class="addbar"><span class="sum">${cur.qty} 杯</span><button type="button" class="primary" id="addBtn">加入購物袋</button></div>
     </div>
-  </div>`;
+  </div>`);
 }
 $('detail').addEventListener('click',e=>{
   if(e.target.id==='detail'||e.target.id==='closeDetail')return closeDetail();
@@ -464,7 +524,7 @@ function closeBag(){$('bagVeil').hidden=true;document.body.style.overflow=''}
 function renderBag(){
   const total=cart.reduce((a,it)=>a+linePrice(it),0);const cups=cart.reduce((a,it)=>a+it.qty,0);
   const prevName=$('cName')?.value||'';const days=pickupDays();const prevDay=days.some(d=>d.v===$('cDay')?.value)?$('cDay').value:days[0].v;const prevTime=$('cTime')?.value||'';
-  $('bagVeil').innerHTML=`
+  paint($('bagVeil'),`
   <aside class="bag" role="dialog" aria-modal="true" aria-label="購物袋">
     <div class="head"><h2>購物袋</h2><button type="button" class="close" id="closeBag">close ×</button></div>
     <div class="body">${cart.length?cart.map(it=>{const d=byId[it.drinkId];return `
@@ -482,7 +542,7 @@ function renderBag(){
       <div class="tot"><span>共</span><b>${cups} 杯</b></div>
       <button type="button" class="primary" id="checkout">送出訂單</button>
     </div>`:''}
-  </aside>`;
+  </aside>`);
 }
 $('bagVeil').addEventListener('change',e=>{if(e.target.id==='cDay')$('cTime').innerHTML=timeOptions(e.target.value,$('cTime').value)});
 $('bagVeil').addEventListener('click',e=>{
