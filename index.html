@@ -225,35 +225,42 @@ const DRINKS=[
  {id:'koh',zh:'KOH椰子水',en:'KOH Coconut Water',cat:'椰子水',price:80,hot:false,liquid:'#E9E6D7',straw:'#7A5435',obj:'coconut',fixedSugar:true,c:'#7A5435',desc:'百分之百椰子水，不另外調味。'},
  {id:'kohmilk',zh:'KOH椰子水鮮奶',en:'KOH Coconut Water Milk',cat:'椰子水',price:95,hot:false,layers:[{c:MILK,f:0},{c:'#E3DFCC',f:.55}],straw:'#7A5435',obj:'coconut',c:'#7A5435',desc:'椰子水與鮮奶，清爽的奶香。'},
  {id:'roolatte',zh:'紅烏龍拿鐵',en:'Red Oolong Latte',cat:'茶',price:85,hot:true,layers:[{c:MILK,f:0},{c:OOLONG,f:.45}],straw:INKC(),obj:'leaf',objColor:'#6B3A2A',c:OOLONG,desc:'重焙紅烏龍，加入鮮奶。'},
- {id:'rooyuzu',zh:'紅烏龍柚子茶',en:'Red Oolong Yuzu Tea',cat:'茶',price:85,hot:true,liquid:'#B3622F',straw:OOLONG,obj:'yuzuSlice',c:OOLONG,desc:'紅烏龍與柚子醬，果香帶焙火。'},
+ {id:'rooyuzu',zh:'紅烏龍柚子茶',en:'Red Oolong Yuzu Tea',cat:'茶',price:85,hot:true,liquid:'#B3622F',straw:OOLONG,obj:'jejuJar',c:OOLONG,desc:'紅烏龍與柚子醬，果香帶焙火。'},
+ {id:'roogreen',zh:'紅烏龍青橘茶',en:'Red Oolong Green Tangerine Tea',cat:'茶',price:0,hot:true,liquid:'#B0762F',straw:OOLONG,obj:'greenJar',c:OOLONG,desc:'紅烏龍與青橘醬，清新果酸帶焙火。'},
  {id:'beauty',zh:'東方美人茶',en:'Oriental Beauty',cat:'茶',price:0,hot:true,liquid:'#C27B3B',straw:'#6E7650',obj:'bud',c:'#A8612F',desc:'老的東方美人，又稱五色茶，新做好有五種顏色，有的會說白毛猴，芽尖有白毫'},
+ {id:'beautyyuzu',zh:'東方美人柚子茶',en:'Oriental Beauty Yuzu Tea',cat:'茶',price:0,hot:true,liquid:'#CF8E3A',straw:'#6E7650',obj:'jejuJar',c:'#A8612F',desc:'東方美人茶與柚子醬，蜜香帶果香。'},
+ {id:'beautygreen',zh:'東方美人青橘茶',en:'Oriental Beauty Green Tangerine Tea',cat:'茶',price:0,hot:true,liquid:'#BE9A3C',straw:'#6E7650',obj:'greenJar',c:'#A8612F',desc:'東方美人茶與青橘醬，蜜香帶清新果酸。'},
  {id:'beautylatte',zh:'東方美人茶拿鐵',en:'Oriental Beauty Latte',cat:'茶',price:0,hot:false,layers:[{c:MILK,f:0},{c:'#C27B3B',f:.45}],straw:INKC(),obj:'bud',c:'#A8612F',desc:'東方美人茶加入鮮奶。'},
  {id:'honey',zh:'蜜茶',en:'Honey Tea',cat:'茶',price:0,hot:true,liquid:'#CC9C46',straw:'#8C5A2B',obj:'honeyjar',c:'#B9822F',desc:'茶湯加入蜂蜜。'},
  {id:'oldblack',zh:'老紅茶',en:'Aged Black Tea',cat:'茶',price:0,hot:true,liquid:'#6A2C1A',straw:INKC(),obj:'leaf',objColor:'#4A2418',c:'#6A2C1A',desc:'老紅茶，茶色深。'},
  {id:'oldlatte',zh:'老紅茶拿鐵',en:'Aged Black Tea Latte',cat:'茶',price:0,hot:false,layers:[{c:MILK,f:0},{c:'#6A2C1A',f:.45}],straw:INKC(),obj:'leaf',objColor:'#4A2418',c:'#6A2C1A',desc:'老紅茶加入鮮奶。'},
- {id:'yuzublack',zh:'柚子紅茶',en:'Yuzu Black Tea',cat:'茶',price:0,hot:true,liquid:'#B05A2B',straw:'#6E7650',obj:'yuzuSlice',c:'#8E4422',desc:'紅茶加入柚子。'},
+ {id:'yuzublack',zh:'柚子紅茶',en:'Yuzu Black Tea',cat:'茶',price:0,hot:true,liquid:'#B05A2B',straw:'#6E7650',obj:'jejuJar',c:'#8E4422',desc:'紅茶加入柚子。'},
+ {id:'greenblack',zh:'青橘紅茶',en:'Green Tangerine Black Tea',cat:'茶',price:0,hot:true,liquid:'#AE6E2B',straw:'#6E7650',obj:'greenJar',c:'#8E4422',desc:'紅茶加入青橘。'},
  {id:'pot',zh:'鍋煮奶茶',en:'Stovetop Milk Tea',cat:'拿鐵',price:0,hot:true,liquid:'#B98760',straw:TWG,obj:'pot',c:TWG,teas:['紅烏龍','東方美人','老紅茶','TWG紅茶','伯爵茶','Kericho Gold斑馬經典紅茶'],desc:'選一款茶葉，和鮮奶一起在鍋中慢煮。'},
  {id:'earl',zh:'伯爵茶',en:'Earl Grey',cat:'茶',price:0,hot:true,liquid:'#9A5532',straw:INKC(),obj:'bergamot',c:'#7C6A8E',desc:'紅茶帶佛手柑香氣。'},
  {id:'earlmilk',zh:'伯爵鮮奶茶',en:'Earl Grey Milk Tea',cat:'拿鐵',price:0,hot:true,layers:[{c:MILK,f:0},{c:'#9A5532',f:.45}],straw:INKC(),obj:'bergamot',c:'#7C6A8E',desc:'伯爵茶加入鮮奶。'},
  {id:'twgblack',zh:'TWG紅茶',en:'TWG Black Tea',cat:'TWG',price:90,hot:true,liquid:TWG,straw:INKC(),obj:'tin',c:TWG,desc:'TWG紅茶，單純喝茶香。'},
- {id:'twgyuzu',zh:'TWG柚香紅茶',en:'TWG Yuzu Black Tea',cat:'TWG',price:105,hot:true,liquid:'#A9532A',straw:INKC(),obj:'yuzuSlice',c:TWG,desc:'TWG紅茶加柚子，酸甜明亮。'},
+ {id:'twgyuzu',zh:'TWG柚香紅茶',en:'TWG Yuzu Black Tea',cat:'TWG',price:105,hot:true,liquid:'#A9532A',straw:INKC(),obj:'jejuJar',c:TWG,desc:'TWG紅茶加柚子，酸甜明亮。'},
+ {id:'twggreen',zh:'TWG青橘紅茶',en:'TWG Green Tangerine Black Tea',cat:'TWG',price:0,hot:true,liquid:'#A8672A',straw:INKC(),obj:'greenJar',c:TWG,desc:'TWG紅茶加青橘，酸甜清爽。'},
  {id:'twglatte',zh:'TWG紅茶拿鐵',en:'TWG Black Tea Latte',cat:'TWG',price:110,hot:true,layers:[{c:MILK,f:0},{c:TWG,f:.45}],straw:INKC(),obj:'tin',c:TWG,desc:'TWG紅茶在下，鮮奶在上。'},
  {id:'fuji',zh:'富士山忍野八海桃抹茶',en:'Mt. Fuji Peach Matcha',cat:'抹茶・焙茶',price:120,hot:false,layers:[{c:MATCHA,f:0},{c:PEACH,f:.5}],straw:INKC(),obj:'peach',fuji:true,c:MATCHA,desc:'抹茶疊在白桃上，像山頂的雪與山腳的湖。'},
  {id:'fujilatte',zh:'富士山忍野八海桃抹茶拿鐵',en:'Mt. Fuji Peach Matcha Latte',cat:'抹茶・焙茶',price:130,hot:false,layers:[{c:MATCHA,f:0},{c:MILK,f:.3},{c:PEACH,f:.62}],straw:INKC(),obj:'peach',fuji:true,c:MATCHA,desc:'白桃、鮮奶、抹茶三層。'},
- {id:'jeju',zh:'濟州島柚子茶',en:'Jeju Citron Tea',cat:'柚子',price:90,hot:true,liquid:'#E2B03E',straw:'#6E7650',obj:'yuzuWhole',c:'#C98E2C',desc:'濟州島柚子醬，連果皮一起泡。'},
+ {id:'jeju',zh:'濟州島柚子茶',en:'Jeju Citron Tea',cat:'柚子',price:90,hot:true,liquid:'#E2B03E',straw:'#6E7650',obj:'jejuJar',c:'#C98E2C',desc:'濟州島柚子醬，連果皮一起泡。'},
+ {id:'jejugreen',zh:'濟州島青橘茶',en:'Jeju Green Tangerine Tea',cat:'柚子',price:0,hot:true,liquid:'#C9C955',straw:'#6E7650',obj:'greenJar',c:'#8F9B35',desc:'濟州島青橘醬，連果皮一起泡。'},
  {id:'ker',zh:'Kericho Gold斑馬經典紅茶',en:'Kericho Gold Classic',cat:'Kericho Gold',price:70,hot:true,liquid:KER,zebra:true,obj:'greenLeaf',c:KER,desc:'肯亞Kericho Gold紅茶，濃而不澀。'},
  {id:'kerlatte',zh:'Kericho Gold斑馬經典紅茶拿鐵',en:'Kericho Gold Classic Latte',cat:'Kericho Gold',price:85,hot:true,layers:[{c:MILK,f:0},{c:KER,f:.45}],zebra:true,obj:'greenLeaf',c:KER,desc:'Kericho Gold紅茶加鮮奶。'},
- {id:'keryuzu',zh:'Kericho Gold斑馬經典柚香紅茶',en:'Kericho Gold Yuzu',cat:'Kericho Gold',price:85,hot:true,liquid:'#AE5528',zebra:true,obj:'yuzuSlice',c:KER,desc:'Kericho Gold紅茶加柚子。'},
+ {id:'keryuzu',zh:'Kericho Gold斑馬經典柚香紅茶',en:'Kericho Gold Yuzu',cat:'Kericho Gold',price:85,hot:true,liquid:'#AE5528',zebra:true,obj:'jejuJar',c:KER,desc:'Kericho Gold紅茶加柚子。'},
+ {id:'kergreen',zh:'Kericho Gold斑馬經典青橘紅茶',en:'Kericho Gold Green Tangerine',cat:'Kericho Gold',price:0,hot:true,liquid:'#AC6A28',zebra:true,obj:'greenJar',c:KER,desc:'Kericho Gold紅茶加青橘。'},
  {id:'black',zh:'黑咖啡',en:'Black Coffee',cat:'咖啡・可可',price:70,hot:true,liquid:COFFEE,straw:'#F2EEE5',obj:'beans',c:COFFEE,desc:'單純的黑咖啡。'},
  {id:'latte',zh:'拿鐵',en:'Caffè Latte',cat:'咖啡・可可',price:90,hot:true,layers:[{c:MILK,f:0},{c:'#6B4430',f:.5}],straw:INKC(),obj:'beans',c:'#6B4430',desc:'濃縮咖啡與鮮奶。'},
- {id:'matchalatte',zh:'抹茶拿鐵',en:'Matcha Latte',cat:'抹茶・焙茶',price:0,hot:false,layers:[{c:MILK,f:0},{c:MATCHA,f:.45}],straw:INKC(),obj:'matchaPack',c:MATCHA,teaLabel:'抹茶品種',teas:['京翠','初昔','明昔'],desc:'選一款抹茶，加入鮮奶。'},
+ {id:'matchalatte',zh:'手刷抹茶拿鐵',en:'Matcha Latte',cat:'抹茶・焙茶',price:0,hot:false,layers:[{c:MILK,f:0},{c:MATCHA,f:.45}],straw:INKC(),obj:'matchaPack',c:MATCHA,teaLabel:'抹茶品種',teas:['京翠','初昔','明昔'],desc:'選一款抹茶，加入鮮奶。'},
  {id:'hoji',zh:'焙茶拿鐵',en:'Hojicha Latte',cat:'抹茶・焙茶',price:100,hot:false,layers:[{c:MILK,f:0},{c:HOJI,f:.42}],straw:INKC(),obj:'twig',c:HOJI,desc:'焙茶的炒香與鮮奶。'},
- {id:'cocoa',zh:'Caotina可可',en:'Caotina Cocoa',cat:'咖啡・可可',price:110,hot:true,liquid:COCOA,straw:'#F2EEE5',obj:'cocoa',c:COCOA,desc:'瑞士Caotina可可粉調製。'}
+ {id:'cocoa',zh:'Caotina可可',en:'Caotina Cocoa',cat:'咖啡・可可',price:110,hot:true,liquid:COCOA,straw:'#F2EEE5',obj:'cocoaCan',c:COCOA,desc:'瑞士Caotina可可粉調製。'}
 ];
 function INKC(){return '#2A2622'}
 const CATS=['全部','椰子水','茶','拿鐵','抹茶・焙茶','咖啡','可可'];
 const CAT_OF={koh:'椰子水',kohmilk:'椰子水',
- rooyuzu:'茶',beauty:'茶',honey:'茶',oldblack:'茶',yuzublack:'茶',earl:'茶',twgblack:'茶',twgyuzu:'茶',jeju:'茶',ker:'茶',keryuzu:'茶',
+ rooyuzu:'茶',roogreen:'茶',beauty:'茶',beautyyuzu:'茶',beautygreen:'茶',honey:'茶',oldblack:'茶',yuzublack:'茶',greenblack:'茶',earl:'茶',twgblack:'茶',twgyuzu:'茶',twggreen:'茶',jeju:'茶',jejugreen:'茶',ker:'茶',keryuzu:'茶',kergreen:'茶',
  roolatte:'拿鐵',beautylatte:'拿鐵',oldlatte:'拿鐵',pot:'拿鐵',earlmilk:'拿鐵',twglatte:'拿鐵',kerlatte:'拿鐵',
  fuji:'抹茶・焙茶',fujilatte:'抹茶・焙茶',matchalatte:'抹茶・焙茶',hoji:'抹茶・焙茶',
  black:'咖啡',latte:'咖啡',cocoa:'可可'};
@@ -314,10 +321,56 @@ function matchaPack(tea,R,x,y){
   s.push(L(hand([...box(x-16,y-47,x+16,y),[x-16,y-47]],R,.3),.9));
   return s.join('');
 }
+/* 柚子醬與青橘醬：石頭爺爺造型玻璃罐，兩款只差顏色、果片和標籤 */
+const JARS={
+  yuzu:{word:'柚子茶',fill:'#D9932B',deep:'#A9641A',eye:'#EDB850',label:'#FBF3D2',edge:'#B98B2E'},
+  green:{word:'青橘茶',fill:'#BFC748',deep:'#6F7F22',eye:'#E3E68F',label:'#9CD0C2',edge:'#3F7F72'}};
+function fruitJar(kind,x,y){
+  const s=[],{word,fill,deep:DEEP,eye,label,edge}=JARS[kind];
+  const body=`M${x-14} ${y-54} L${x+14} ${y-54} Q${x+17} ${y-46} ${x+15.5} ${y-35} Q${x+21} ${y-31} ${x+20} ${y-18} Q${x+20} ${y-9} ${x+16} ${y-6} L${x+15} ${y-1} Q${x} ${y+1} ${x-15} ${y-1} L${x-16} ${y-6} Q${x-20} ${y-9} ${x-20} ${y-18} Q${x-21} ${y-31} ${x-15.5} ${y-35} Q${x-17} ${y-46} ${x-14} ${y-54}Z`;
+  const dl=(p,w=.8)=>`<path d="${p}" stroke="${DEEP}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s.push(P(body,fill));
+  // 柚子是果皮絲，青橘是圓片
+  if(kind==='green'){
+    for(const [a,b] of [[0,-50.5],[-11.5,-34.5],[11.5,-34.5],[0,-5]]){
+      let seg='';for(let i=0;i<6;i++){const t=i*Math.PI/3;seg+=`M${x+a} ${y+b} l${(Math.cos(t)*2.2).toFixed(1)} ${(Math.sin(t)*2.2).toFixed(1)} `}
+      s.push(`<circle cx="${x+a}" cy="${y+b}" r="2.9" fill="#E9EBA6" stroke="${DEEP}" stroke-width=".7"/><path d="${seg}" stroke="${DEEP}" stroke-width=".4" opacity=".7"/>`);
+    }
+  }else for(const [a,b,r] of [[-9,-50,20],[8,-51,-25],[-11,-34,50],[11,-35,-40],[-1,-4,10]])s.push(`<ellipse cx="${x+a}" cy="${y+b}" rx="2.4" ry=".9" transform="rotate(${r} ${x+a} ${y+b})" fill="#F2C75C"/>`);
+  // 臉：大眼、長鼻、微笑
+  for(const k of [-1,1])s.push(`<ellipse cx="${x+k*7}" cy="${y-44}" rx="4" ry="2.7" fill="${eye}" stroke="${DEEP}" stroke-width=".8"/>`,dl(`M${x+k*3} ${y-48.5} Q${x+k*7} ${y-50.5} ${x+k*11.5} ${y-47.5}`));
+  s.push(dl(`M${x-1.6} ${y-46} L${x-3} ${y-38.5} Q${x} ${y-36.5} ${x+3} ${y-38.5} L${x+1.6} ${y-46}`),dl(`M${x-5.5} ${y-34.5} Q${x} ${y-32} ${x+5.5} ${y-34.5}`,.9));
+  // 抱在肚子上的雙手
+  for(const k of [-1,1])for(const j of [0,2.4,4.8])s.push(dl(`M${x+k*14} ${y-10+j} Q${x+k*8} ${y-11.4+j} ${x+k*4} ${y-9.4+j}`,.7));
+  // 標籤
+  s.push(`<path d="M${x-18} ${y-29} Q${x} ${y-26} ${x+18} ${y-29} L${x+17} ${y-15} Q${x} ${y-11} ${x-17} ${y-15}Z" fill="${label}" stroke="${edge}" stroke-width=".7"/>`);
+  s.push(`<text x="${x}" y="${y-16.4}" font-size="10.5" text-anchor="middle" fill="${INK}" style="font-family:var(--display);font-weight:700">${word}</text>`);
+  s.push(L(body,.9));
+  s.push(P(`M${x-17} ${y-60} L${x+17} ${y-60} L${x+17} ${y-54} L${x-17} ${y-54}Z`,'#2B2926'));
+  return s.join('');
+}
+/* Caotina 可可罐：深褐色圓罐、金色罐口、雪山、熱可可與瑞士十字 */
+function cocoaCan(x,y){
+  const s=[],TAN='#D2B083',RED='#C93A2E';
+  const body=`M${x-18} ${y-56} L${x+18} ${y-56} L${x+18} ${y-1.5} Q${x} ${y+2} ${x-18} ${y-1.5}Z`;
+  s.push(P(body,'#3B251B'));
+  s.push(`<path d="M${x-18} ${y-56} H${x+18} V${y-49} L${x+14} ${y-51.5} L${x+10} ${y-48.5} L${x+5} ${y-53} L${x} ${y-48.5} L${x-4} ${y-51} L${x-9} ${y-48} L${x-13} ${y-51} L${x-18} ${y-48.5}Z" fill="${TAN}"/>`);
+  s.push(`<path d="M${x-16} ${y-55} H${x-11.5} V${y-34} H${x-16}Z" fill="${RED}"/>`);
+  // 俯視的熱可可
+  s.push(`<path d="M${x+10} ${y-35} l4.5 1.8" stroke="#E9CDB8" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x+2.5}" cy="${y-38}" r="8.6" fill="#E9CDB8"/><circle cx="${x+2.5}" cy="${y-38}" r="7.2" fill="#B07A5E"/><path d="M${x-1} ${y-39} q3 -4 6 -1 q2 3 -2 4 q-3 .5 -3 -2" stroke="#E9CDB8" stroke-width="1.1" fill="none" stroke-linecap="round"/>`);
+  s.push(`<rect x="${x+9}" y="${y-28.5}" width="5.6" height="5.6" rx=".8" fill="${RED}"/><path d="M${x+11.8} ${y-27.4} v3.4 M${x+10.1} ${y-25.7} h3.4" stroke="#fff" stroke-width="1.2"/>`);
+  s.push(`<text x="${x}" y="${y-14}" font-size="9.4" text-anchor="middle" textLength="32" lengthAdjust="spacingAndGlyphs" fill="#FFFDF8" style="font-family:var(--latin);font-weight:700">Caotina</text>`);
+  s.push(`<text x="${x}" y="${y-5}" font-size="6.6" text-anchor="middle" letter-spacing=".8" fill="${TAN}" style="font-family:var(--body);font-weight:500">DARK</text>`);
+  s.push(L(body,.9));
+  s.push(P(`M${x-18.5} ${y-59.5} L${x+18.5} ${y-59.5} L${x+18.5} ${y-55.5} L${x-18.5} ${y-55.5}Z`,'#C9A24A'));
+  return s.join('');
+}
 function stillLife(d,R,B,o={}){
   const ox=154, oy=B, s=[];
   switch(d.obj){
     case 'matchaPack':s.push(matchaPack(o.tea||d.teas[0],R,ox+3,oy+1));break;
+    case 'jejuJar':s.push(fruitJar('yuzu',ox+4,oy+1));break;
+    case 'greenJar':s.push(fruitJar('green',ox+4,oy+1));break;
     case 'coconut':
       s.push(P(`M${ox-16} ${oy-9} A16 13 0 0 0 ${ox+16} ${oy-9}Z`,'#7A5435'));
       s.push(`<ellipse cx="${ox}" cy="${oy-9}" rx="13" ry="3.6" fill="#F5F1E6" filter="url(#paint)"/>`);
@@ -370,9 +423,7 @@ function stillLife(d,R,B,o={}){
       s.push(P(hand([[ox-10,oy-20],[ox+10,oy-20],[ox+11,oy],[ox-11,oy]],R,.5,true),'#D9A23A'));
       s.push(P(hand([[ox-8,oy-26],[ox+8,oy-26],[ox+8,oy-20],[ox-8,oy-20]],R,.3,true),'#8C5A2B'));
       s.push(L(hand([[ox-11,oy],[ox-10,oy-20],[ox+10,oy-20],[ox+11,oy]],R,.3),.8,.8));break;
-    case 'cocoa':
-      s.push(P(hand([[ox-12,oy-12],[ox+2,oy-13],[ox+3,oy],[ox-12,oy]],R,.6,true),COCOA));
-      s.push(P(hand([[ox+7,oy-7],[ox+17,oy-8],[ox+17,oy],[ox+7,oy]],R,.5,true),'#7A4A33'));break;
+    case 'cocoaCan':s.push(cocoaCan(ox+4,oy+1));break;
   }
   return s.join('');
 }
